@@ -1,0 +1,24 @@
+from pydantic import BaseModel
+
+class Address(BaseModel):
+    city: str
+    state: str 
+    pin: str
+
+class Patient(BaseModel):
+
+    name: str 
+    gender: str
+    age: int 
+    address: Address
+
+address_dict = {'city':'gurgaon' ,'state':'haryana' , 'pin':'1222001' }
+address1 = Address(**address_dict) 
+
+patient1_dict = {'name':'Nitsih' , 'gender':'Male' , 'age':20 , 'address':address1},
+
+patient1 = Patient(**patient1_dict)
+# print(patient1)
+
+# print(patient1.name)
+# print(patient1.address.city)
